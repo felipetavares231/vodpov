@@ -1,5 +1,6 @@
 const name = document.getElementById("name");
 const loadButton = document.getElementById("loadButton");
+const logButton = document.getElementById("logButton");
 
 const matchesContainer = document.getElementById("matchesContainer");
 
@@ -14,6 +15,60 @@ loadButton.addEventListener("click", async () => {
   renderMatches();
 });
 
+let paths = [];
+logButton.addEventListener("click", () => {
+  console.log(paths);
+});
+
+async function callFfmpeg(stackType, outputFile) {
+  console.log("paths from the callffmpeg function -> ", paths);
+  await window.api.runFfmpeg(
+    paths[0],
+    paths[1],
+    paths[0].split(".")[0],
+    paths[1].split(".")[0],
+    stackType,
+    outputFile,
+  );
+  paths = [];
+}
+
+async function callStreamLink(matchData) {
+  const outputFilePath = await window.api.runStreamLink(
+    matchData.vod,
+    (matchData.date - matchData.startingTimestamp) * 1000 -
+      matchData.matchDuration -
+      15000,
+    matchData.matchDuration + 15000,
+    matchData.nickname,
+    "worst",
+  );
+  paths.push(outputFilePath);
+  if (paths.length + 1 > 1) {
+    console.log("calling ffmpeg with paths: ", paths);
+    callFfmpeg("horizontal", "outputtest.mp4"); //TODO: get the stackType from the user
+  }
+}
+function handleMatchClick(match) {
+  let matchMetaData = [];
+
+  match.players.forEach((player) => {
+    let runnerVod = match.vod.find((vod) => vod.uuid == player.uuid);
+    let p = {
+      nickname: player.nickname,
+      vod: runnerVod.url,
+      startingTimestamp: runnerVod.startsAt,
+      matchDuration: match.result.time,
+      date: match.date,
+    };
+    matchMetaData.push(p);
+  });
+
+  matchMetaData.forEach((matchData) => {
+    callStreamLink(matchData);
+  });
+}
+
 function renderMatches() {
   matchesContainer.innerHTML = "";
   matchesToShow.forEach((match) => {
@@ -27,20 +82,7 @@ function renderMatches() {
     div.style.marginTop = "1px";
 
     div.addEventListener("click", () => {
-      let matchMetaData = [];
-
-      match.players.forEach((player) => {
-        let runnerVod = match.vod.find((vod) => vod.uuid == player.uuid);
-        let p = {
-          nickname: player.nickname,
-          vod: runnerVod.url,
-          startingTimestamp: runnerVod.startsAt,
-          matchDuration: match.result.time,
-        };
-        matchMetaData.push(p);
-      });
-
-      console.log(matchMetaData);
+      handleMatchClick(match);
     });
 
     matchesContainer.appendChild(div);
