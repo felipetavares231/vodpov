@@ -12,19 +12,22 @@ function registerStreamLinkHandler() {
       matchDuration,
       runnerName,
       videoQuality,
+      videoType,
     ) => {
       return new Promise((resolve, reject) => {
         let outputPath = `${runnerName}.mp4`;
+        console.log("VIDEOTYPE = ", videoType);
         const args = [
           "--hls-live-restart",
           "--hls-start-offset",
           `${formatMS(startingTimestamp)}`,
           "--hls-duration",
-          `${formatMS(matchDuration)}`,
+          `${videoType == "preview" ? formatMS(10000) : formatMS(matchDuration)}`,
           `${vodUrl}`,
           `${videoQuality}`,
           "-o",
           outputPath,
+          "--force", //force overwrite videos
         ];
 
         console.log(args);

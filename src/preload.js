@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld("api", {
     matchDuration,
     runnerName,
     videoQuality,
+    videoType,
   ) =>
     ipcRenderer.invoke(
       "run-streamlink",
@@ -19,6 +20,7 @@ contextBridge.exposeInMainWorld("api", {
       matchDuration,
       runnerName,
       videoQuality,
+      videoType,
     ),
   runFfmpeg: (input1, input2, label1, label2, stackType, outputFile) =>
     ipcRenderer.invoke(
@@ -30,4 +32,5 @@ contextBridge.exposeInMainWorld("api", {
       stackType,
       outputFile,
     ),
+  getVideoPath: (videoName) => ipcRenderer.invoke("get-video-path", videoName),
 });

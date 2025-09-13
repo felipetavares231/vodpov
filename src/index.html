@@ -9,13 +9,61 @@
 </head>
 
 <body>
-  <h1>VODPOV</h1>
-  <input type="text" id="name" />
-  <button id="loadButton">Load Matches</button>
-  <button id="logButton">LOG BUTTON</button>
-  <div id="matchesContainer">
-  </div>
-  <div id="afterMatchContainer">
+  <div className="h-screen flex justify-center">
+    <h1>VODPOV</h1>
+    <div>
+      <input type="text" id="name" />
+      <button id="loadButton">Load Matches</button>
+      <button id="logButton">LOG BUTTON</button>
+    </div>
+    <div style="display: flex; flex-direction: row; align-items: center; justify-content: center; flex: 1">
+      <div id="downloadOptionsContainer"
+        style="display: flex; flex-direction: column; font-family: sans-serif; border: 1px solid black; border-radius: 4px; padding: 2rem; margin-top: 2rem">
+        <h3 style="align-self: center">DOWNLOAD OPTIONS</h3>
+        <!-- Stack Type Options -->
+        <div style="display: flex; flex-direction: column;">
+          <strong>Stack Type:</strong>
+          <label><input type="radio" name="stackType" value="Horizontal" /> Horizontal</label>
+          <label><input type="radio" name="stackType" value="Vertical" /> Vertical</label>
+        </div>
+
+        <!-- Quality Options -->
+        <div style="display: flex; flex-direction: column; margin-top: 1rem;">
+          <strong>Quality:</strong>
+          <label><input type="radio" name="quality" value="best" /> Best</label>
+          <label><input type="radio" name="quality" value="worst" /> Worst</label>
+          <label><input type="radio" name="quality" value="1080p" /> 1080p</label>
+          <label><input type="radio" name="quality" value="480p" /> 480p</label>
+          <label><input type="radio" name="quality" value="160p" /> 160p</label>
+        </div>
+
+        <div style="display: flex; flex-direction: column; margin-top: 1rem;">
+          <strong>Output File Name</strong>
+          <input type="text" id="outputFileName" />
+        </div>
+
+        <strong>Advanced Options</strong>
+        <div style="display: flex; flex-direction: column; margin-top: 1rem;">
+          <strong>Offsets (adjust start times for sync)</strong>
+          <label><input type="number" id="offsetp1" value="0" /> (seconds) Offset Player 1</label>
+          <label><input type="number" id="offsetp2" value="0" /> (seconds) Offset Player 2</label>
+        </div>
+        <div style="display: flex; flex-direction: column; margin-top: 1rem;">
+          <strong>Video Type</strong>
+          <label><input type="radio" name="videoType" value="full" /> Full Video</label>
+          <label><input type="radio" name="videoType" value="preview" /> Just 10s Preview (useful for syncing)</label>
+        </div>
+
+      </div>
+      <div id="matchesContainer"
+        style="margin-left: 4rem; display: flex; flex: 1; flex-direction: column; margin-top: 2rem;">
+      </div>
+    </div>
+    <video id="videoPlayer" controls width="640" height="360"
+      style="border: 2px solid black; border-radius: 8px; margin-top: 1rem;">
+    </video>
+    <div id="afterMatchContainer">
+    </div>
   </div>
 </body>
 

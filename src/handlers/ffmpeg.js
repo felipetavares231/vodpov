@@ -11,7 +11,7 @@ function registerFfmpegHandler() {
       label1,
       label2,
       stackType,
-      outputFile = "finally.mp4",
+      outputFile = "video.mp4",
     ) => {
       return new Promise((resolve, reject) => {
         let filterComplex;
@@ -22,6 +22,7 @@ function registerFfmpegHandler() {
         }
 
         const args = [
+          "-y", //force overwrites
           "-i",
           input1,
           "-i",
